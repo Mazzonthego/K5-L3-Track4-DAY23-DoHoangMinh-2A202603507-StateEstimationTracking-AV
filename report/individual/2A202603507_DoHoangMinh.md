@@ -1,6 +1,6 @@
 # Day 23 · Báo cáo · nhánh AV
 
-- Họ tên: Do Hoàng Minh
+- Họ tên: Đỗ Hoàng Minh
 - MSSV: 2A202603507
 - Nhánh chính: AV
 - Dùng AI thế nào (nếu có): Dùng AI để: gợi ý lời giải, giải thích từng TODO để hiểu 7 TODO trong `av_lab/solution.py` và bonus `reid_lookup` của nhánh Robot, em tự chạy thủ công các lệnh lab đúng thứ tự predict → chạy, và tổng hợp số từ `results.json`, tự viết báo cáo này. Em đã rà soát lại từng TODO so với docstring và test để hiểu và giải thích được cơ chế; mọi số trong báo cáo lấy từ tệp do chương trình sinh ra.
