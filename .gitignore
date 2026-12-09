@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .DS_Store
 src/*/results/view_*.html
+step.md

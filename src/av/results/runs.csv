@@ -1,0 +1,15 @@
+time,command,solution_sha,outcome
+2026-12-09T15:25:37+07:00,check,77fe4f3a1d76,error: UnicodeEncodeError: 'charmap' codec can't encode characters in position 4-5: character maps to <undefined>
+2026-12-09T15:28:34+07:00,predict A,77fe4f3a1d76,ok
+2026-12-09T15:29:21+07:00,A,77fe4f3a1d76,ok; lần 1; chọn σa 1 · σR×1
+2026-12-09T15:34:52+07:00,A,01abbe38e337,ok; lần 2; chọn σa 4 · σR×3
+2026-12-09T15:35:24+07:00,predict B,01abbe38e337,ok
+2026-12-09T15:36:41+07:00,B,01abbe38e337,ok; lần 1; chọn + ByteTrack 2 tầng
+2026-12-09T15:36:43+07:00,predict C,01abbe38e337,ok
+2026-12-09T15:37:27+07:00,C,01abbe38e337,ok; lần 1; chọn n_init 1 · max_age 10
+2026-12-09T15:38:04+07:00,diagnose tuning,01abbe38e337,ok; cấu hình C
+2026-12-09T15:38:11+07:00,view tuning0,01abbe38e337,ok
+2026-12-09T15:38:51+07:00,predict D,01abbe38e337,ok
+2026-12-09T15:40:34+07:00,D,01abbe38e337,ok; tuning; gate-599
+2026-12-09T15:42:17+07:00,D,01abbe38e337,ok; tuning; gate-400
+2026-12-09T15:44:45+07:00,D --final,01abbe38e337,ok; gate-599
