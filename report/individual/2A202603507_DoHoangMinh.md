@@ -3,7 +3,7 @@
 - Họ tên: Do Hoàng Minh
 - MSSV: 2A202603507
 - Nhánh chính: AV
-- Dùng AI thế nào (nếu có): Dùng AI (agent DeepSeek Harness chạy mô hình GLM) để: gợi ý lời giải để hiểu 7 TODO trong `av_lab/solution.py` và bonus `reid_lookup` của nhánh Robot, em tự chạy thủ công các lệnh lab đúng thứ tự predict → chạy, và tổng hợp số từ `results.json`, tự viết báo cáo này. Em đã đọc lại từng hàm TODO so với docstring và test để tự giải thích được cơ chế; mọi số trong báo cáo lấy từ tệp do chương trình sinh ra.
+- Dùng AI thế nào (nếu có): Dùng AI để: gợi ý lời giải, giải thích từng TODO để hiểu 7 TODO trong `av_lab/solution.py` và bonus `reid_lookup` của nhánh Robot, em tự chạy thủ công các lệnh lab đúng thứ tự predict → chạy, và tổng hợp số từ `results.json`, tự viết báo cáo này. Em đã rà soát lại từng TODO so với docstring và test để hiểu và giải thích được cơ chế; mọi số trong báo cáo lấy từ tệp do chương trình sinh ra.
 
 ## 1. TODO
 
@@ -17,7 +17,8 @@
 
 **Dự đoán ban đầu** (chép nguyên văn `predictions.A.text` trong `results.json`):
 
-> Tôi đoán HOTA cao nhất quanh sigma_a 2.0 với r_scale 1.0-2.0: sigma_a quá nhỏ làm track trễ theo xe đổi làn/phanh (tăng FN và IDSW), quá lớn làm dự đoán rung theo nhiễu (giảm AssA). NIS_mean chỉ gần 2 (số chiều đo) ở vùng Q,R khớp nhiễu thật; ô mặc định sigma_a 1, r_scale 1 sẽ NIS cao (overconfident) vì nhiễu LiDAR thật không Gauss và lớn hơn danh định khi xa.
+> Dự đoán HOTA cao nhất quanh sigma_a 2.0 với r_scale 1.0-2.0: sigma_a quá nhỏ làm track trễ theo xe đổi làn/phanh (tăng FN và IDSW), quá lớn làm dự đoán rung theo nhiễu (giảm AssA).
+> NIS_mean chỉ gần 2 (số chiều đo) ở vùng Q,R khớp nhiễu thật; ô mặc định sigma_a 1, r_scale 1 sẽ NIS cao (overconfident) vì nhiễu LiDAR thật không Gauss và lớn hơn danh định khi xa.
 
 Kết quả (trung bình 4 seed):
 
@@ -55,7 +56,8 @@ Kết quả (trung bình 4 seed):
 
 **Dự đoán ban đầu** (chép nguyên văn `predictions.B.text`):
 
-> Dùng nhiễu chọn ở A (sigma_a 4, r_scale 3), tôi đoán bậc Mahalanobis + Hungarian + ByteTrack 2 tầng cho HOTA eval cao nhất ở cả normal lẫn dense: gate Mahalanobis theo hình dạng P tách hai xe máy song song khi khoảng giữa chúng cỡ độ bất định, ByteTrack cứu detection điểm thấp sau xe buýt nên giảm FN và mất ID khi xe hiện lại. Greedy chỉ thua Hungarian ít vì sau gate mỗi track còn ít ứng viên; Euclid gate 2 m cố định nhầm nhiều hơn vì nhiễu LiDAR tăng theo khoảng cách; dense sẽ phóng đại khác biệt giữa ByteTrack và các bậc thấp hơn.
+> Dùng nhiễu chọn ở A (sigma_a 4, r_scale 3), dự đoán bậc Mahalanobis + Hungarian + ByteTrack 2 tầng cho HOTA eval cao nhất ở cả normal lẫn dense: gate Mahalanobis theo hình dạng P tách hai xe máy song song khi khoảng giữa chúng cỡ độ bất định, ByteTrack cứu detection điểm thấp sau xe buýt nên giảm FN và mất ID khi xe hiện lại.
+> Greedy chỉ thua Hungarian ít vì sau gate mỗi track còn ít ứng viên; Euclid gate 2 m cố định nhầm nhiều hơn vì nhiễu LiDAR tăng theo khoảng cách; dense sẽ phóng đại khác biệt giữa ByteTrack và các bậc thấp hơn.
 
 HOTA eval theo bậc (trung bình 4 seed; normal / dense):
 
@@ -86,7 +88,7 @@ HOTA eval theo bậc (trung bình 4 seed; normal / dense):
 
 **Dự đoán ban đầu** (chép nguyên văn `predictions.C.text`):
 
-> Dùng cấu hình B chọn, tôi đoán max_age dài (40) giữ track xuyên quãng ngắn bị xe buýt che nên giảm IDSW và nhóm gap_2_10, còn 7 s dừng của xe buýt (70 bước) vẫn dài hơn mọi max_age trong lưới nên xe sau xe buýt vẫn có thể đổi ID; max_age 3 xoá track sớm tăng FN và IDSW. n_init 1 mở track sớm giảm FN nhưng tăng FP do bóng ma và biển báo; n_init 5 an toàn hơn về FP. Tôi kỳ vọng bộ chọn ưu tiên n_init 1-3 với max_age 40.
+> Dùng cấu hình B chọn, dự đoán max_age dài (40) giữ track xuyên quãng ngắn bị xe buýt che nên giảm IDSW và nhóm gap_2_10, còn 7 s dừng của xe buýt (70 bước) vẫn dài hơn mọi max_age trong lưới nên xe sau xe buýt vẫn có thể đổi ID; max_age 3 xoá track sớm tăng FN và IDSW. n_init 1 mở track sớm giảm FN nhưng tăng FP do bóng ma và biển báo; n_init 5 an toàn hơn về FP. Tôi kỳ vọng bộ chọn ưu tiên n_init 1-3 với max_age 40.
 
 Cấu hình chọn: **`n_init 1 · max_age 10`** — so với mặc định (n_init 3) ở eval:
 
@@ -95,7 +97,7 @@ Cấu hình chọn: **`n_init 1 · max_age 10`** — so với mặc định (n_i
 | mặc định (n_init 3 · max_age 10) | 0.610 | 0.722 | 0.625 | 19.75 | 7.0 |
 | **chọn (n_init 1 · max_age 10)** | **0.631** | **0.741** | **0.645** | **35.5** | **9.25** |
 
-Đánh đổi:
+Đánh đổi (trade-off): 
 
 - **n_init nhỏ** → mở ID ngay khung đầu → giảm FN (MOTA 0.625 → 0.645), đổi lại bóng ma/biển báo thành track thật hơn → **FP tăng gần gấp đôi** (+15.75), IDSW +2.25.
 - **max_age dài thì dự đoán SAI**: max_age 40 (với n_init 1) HOTA tuning 0.585 ≈ 0.586 của max_age 10, nhưng **IDSW tăng gấp đôi (23.25 so với 11.5)** — track coast quá dài "ôm" nhầm detection của xe máy đang lượn ngang.
@@ -172,7 +174,7 @@ Chỗ MOTA và IDF1 (hoặc HOTA) kể hai câu chuyện khác nhau — bảng D
 | gate-599 | **0.648** | 0.620 | 0.725 | 11.0 |
 
 - gate-599 có **MOTA cao hơn** nhưng **HOTA và IDF1 thấp hơn**.
-- Vì sao: MOTA = 1 − (FN + FP + IDSW)/GT — mỗi lần đổi ID chỉ trừ đúng 1, và chỉ xét ngưỡng IoU 0.5 → gate chặt vẫn "nuôi" được nhiều cặp ghép đạt ngưỡng thô (MOTP thậm chí nhích lên).
+- Giải thích: MOTA = 1 − (FN + FP + IDSW)/GT — mỗi lần đổi ID chỉ trừ đúng 1, và chỉ xét ngưỡng IoU 0.5 → gate chặt vẫn "nuôi" được nhiều cặp ghép đạt ngưỡng thô (MOTP thậm chí nhích lên).
 - HOTA quét α từ 0.05 tới 0.95 (AssA đo chất lượng nối ID ở mọi ngưỡng khắt khe), IDF1 ghép toàn cục mỗi vật một ID → phạt nặng track coast lạc và ghép nhầm — đúng hiện tượng IDSW 11.0 so với 9.25 và Frag tăng (403.5 so với 398.5 ở tuning) mà MOTA gần như không thấy.
 
 # Nhánh phụ
@@ -253,6 +255,8 @@ Bảng `diagnose` (tuning, normal, tổng 4 seed): id_changes **339**.
 
 > Gia thuyet: bat reid_memory 60 (gallery nho dac trung EMA cua track confirmed da xoa trong 6 s) se giam nhom reentry_30plus (160/339 lan doi ID trong diagnose) vi max_age 30 chi giu track 3 s: nguoi roi khoi khung khi robot quay roi quay lai sau hon 3 s bi mo ID moi, reid_lookup tra lai ID cu khi 1-cos duoi 0.15. Canh bao lookalike (35 su kien): hai nguoi mac giong nhau co the bi nham nen IDSW co the tang; do ca HOTA, IDF1, IDSW tren tuning normal va dense truoc khi chot.
 
+> 
+
 - Thay đổi: một khóa chính `reid_memory` (điều kiện `appearance: true` đã có sẵn trong cấu hình C-chosen nên không cần khóa phụ).
 
 Các lần thử trên tuning:
@@ -288,4 +292,3 @@ Kết quả eval (chạy đúng một lần):
 | Vì sao thành phần đó thắng | detection vẫn có nhưng điểm thấp → ByteTrack **dùng lại thông tin có sẵn mà tầng một bỏ đi** (FN eval 1103.75 → 937.75) | box dự đoán lệch khỏi người → IoU sập → CMC **bổ sung thông tin từ ngoài ảnh** (yaw odometry), giảm cả FP lẫn IDSW (149 → 80.75) |
 | Hungarian vs greedy | 0.571 / 0.575 — gần như bằng | 0.308 / 0.309 — gần như bằng |
 
-- Kết luận chung: hai cảnh đòi hai loại thông tin khác nhau — **AV cần tận dụng detection yếu, Robot cần bù chuyển động nền**; còn Hungarian so với greedy gần như vô ứng viên ở cả hai cảnh vì gate đã lọc bớt ứng viên trước khi gán.
